@@ -1,0 +1,30 @@
+name: GNOME extension
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check-and-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install build and test dependencies
+        run: sudo apt-get update && sudo apt-get install -y gjs libglib2.0-bin
+      - run: npm ci --ignore-scripts
+      - run: npm run lint
+      - run: npm run format:check
+      - name: Animation and reaction tests
+        run: gjs -m tests/logic.js
+      - name: Release archive checks
+        run: python3 tests/package.py
+      - name: Build extension
+        run: python3 build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cat-cursor-gnome-46
+          path: build/*.shell-extension.zip
+          if-no-files-found: error

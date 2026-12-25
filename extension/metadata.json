@@ -1,0 +1,8 @@
+{
+  "uuid": "cat-cursor@konflic.github.io",
+  "name": "Cat Cursor GNOME",
+  "description": "A little animated cat, fox, bunny, bear or puppy that follows alongside your normal pointer on GNOME Wayland. Choose from eleven characters with running, sitting, sleeping, click and drag reactions.\n\nUse the panel menu or Ctrl+Alt+Shift+C to toggle the character. Settings include size, sleeping and optional reaction sounds. The extension never hides or replaces the normal pointer.\n\nSupports GNOME Shell 46 on Wayland. Animation pauses in the overview and is inactive on the lock screen. Native-window scroll reactions are unavailable; very fast clicks can be missed. No network access or runtime downloads.\n\nAn independent GNOME port based on Cat Cursor by brocketdesign: https://github.com/brocketdesign/cat-cursor",
+  "shell-version": ["46"],
+  "settings-schema": "org.gnome.shell.extensions.cat-cursor",
+  "url": "https://github.com/konflic/cat-cursor-gnome"
+}

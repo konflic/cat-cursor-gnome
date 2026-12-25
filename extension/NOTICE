@@ -1,0 +1,25 @@
+Cat Cursor GNOME
+
+Based on the original Cat Cursor project by brocketdesign:
+https://github.com/brocketdesign/cat-cursor
+
+Initial upstream revision: 6c4a85cf945ceb73bed632f1c0c596e6c654696a
+
+The animation, pointer-following behaviour, character parameters and
+rounded-bone rig are JavaScript ports of upstream windows/Pose.cs,
+windows/Follower.cs, windows/Style.cs, windows/Rig.cs and windows/Maths.cs.
+shader.glsl is a GLSL adaptation of upstream windows/cat.hlsl. The bundled
+tap.wav, tap2.wav, fall.wav, purr.wav and roll.wav effects come from upstream
+Sounds/. All of these original designs and implementations are credited to
+the original project and its contributors.
+
+The original project's README credits the "Cat cursor" concept by
+bitan paul (@bitan_builds):
+https://x.com/bitan_builds/status/2136065279038029899
+
+The GNOME Shell integration, preferences, standalone packaging and tests are
+maintained separately by konflic and Cat Cursor GNOME contributors:
+https://github.com/konflic/cat-cursor-gnome
+
+This is an independent GNOME port, not an official release of the original
+project. See LICENSE for this distribution's MIT terms.

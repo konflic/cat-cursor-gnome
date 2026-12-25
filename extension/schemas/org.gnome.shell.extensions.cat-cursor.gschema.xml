@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.cat-cursor" path="/org/gnome/shell/extensions/cat-cursor/">
+    <key name="active" type="b">
+      <default>true</default>
+      <summary>Show the character</summary>
+    </key>
+    <key name="character" type="s">
+      <default>'midnight'</default>
+      <choices>
+        <choice value="midnight"/><choice value="marmalade"/><choice value="tuxedo"/>
+        <choice value="calico"/><choice value="siamese"/><choice value="smoke"/>
+        <choice value="fox"/><choice value="bunny"/><choice value="bear"/>
+        <choice value="puppy"/><choice value="santa"/>
+      </choices>
+      <summary>Built-in character</summary>
+    </key>
+    <key name="size" type="d">
+      <default>0.65</default>
+      <range min="0.25" max="1.5"/>
+      <summary>Character size</summary>
+    </key>
+    <key name="allow-sleep" type="b">
+      <default>true</default>
+      <summary>Sleep after forty idle seconds</summary>
+    </key>
+    <key name="sounds" type="b">
+      <default>false</default>
+      <summary>Play reaction sound effects at the system event-sound volume</summary>
+    </key>
+    <key name="toggle-cat-cursor" type="as">
+      <default>['&lt;Control&gt;&lt;Alt&gt;&lt;Shift&gt;c']</default>
+      <summary>Show or hide the character</summary>
+    </key>
+  </schema>
+</schemalist>

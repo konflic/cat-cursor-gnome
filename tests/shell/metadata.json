@@ -1,0 +1,6 @@
+{
+  "uuid": "cat-cursor-test@cat-cursor.local",
+  "name": "Cat Cursor integration test",
+  "description": "Only installed in the disposable test desktop.",
+  "shell-version": ["46"]
+}
