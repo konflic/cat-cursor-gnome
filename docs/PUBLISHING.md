@@ -9,7 +9,7 @@
 - **License:** MIT (`LICENSE` is included in every ZIP), with original-project credits in `NOTICE`.
 - **Supported Shell version:** 46 only; add versions after validation.
 
-The standalone repository contains all runtime inputs. No original macOS or Windows checkout is needed to build, install or review it. The GLSL shader is maintained as source in `extension/shader.glsl`.
+The standalone repository contains all runtime inputs. No original macOS or Windows checkout is needed to build, install or review it. Readable GLSL is maintained as a static string in `extension/shader.js`, avoiding synchronous file reads in Shell.
 
 ## Release checks
 
@@ -23,9 +23,21 @@ python3 build.py
 python3 tests/shell-test.py
 ```
 
-The upload file is `build/cat-cursor@konflic.github.io.shell-extension.zip`. Its root contains `metadata.json` and `extension.js`; it includes the runtime modules, shader, schema sources and compiled schema, five WAV files, license and attribution. Tests, build scripts, npm dependencies and listing screenshots are excluded.
+Run the same pinned Shexli analyzer used by CI on the exact upload ZIP:
 
-The headless test prints a directory under `~/tmp/sessions/` containing `result.txt`, `shell.log`, `desktop.png` and `preferences.png`. Inspect the screenshots and logs. Keep `docs/preferences.png` current with the release being submitted. Verify audible sounds and any newly claimed hardware/monitor layouts manually.
+```sh
+python3 -m venv .venv-review
+.venv-review/bin/python -m pip install shexli==0.2.1
+.venv-review/bin/shexli build/cat-cursor@konflic.github.io.shell-extension.zip
+```
+
+Resolve warnings and manual-review findings before uploading. CI requires zero
+Shexli findings and includes the JSON report beside the ZIP in its artifact.
+Static analysis supplements the integration test and GNOME's human review.
+
+The upload file is `build/cat-cursor@konflic.github.io.shell-extension.zip`. Its root contains `metadata.json` and `extension.js`; it includes the runtime modules, shader, schema XML, five WAV files, license and attribution. GNOME compiles the schema at installation; the ZIP excludes compiled schemas, tests, build scripts, npm dependencies and listing screenshots.
+
+The headless test installs the exact ZIP with `gnome-extensions install` in an isolated profile, verifies install-time schema compilation, and prints a directory under `~/tmp/sessions/` containing `result.txt`, `shell.log`, `desktop.png` and `preferences.png`. Inspect the screenshots and logs. Keep `docs/preferences.png` current with the release being submitted. Verify audible sounds and any newly claimed hardware/monitor layouts manually.
 
 ## Listing materials
 

@@ -28,20 +28,19 @@ def build(output):
 
     for path in sorted(SOURCE.glob("*.js")):
         copy(path, path.name)
-    for name in ["metadata.json", "shader.glsl", "NOTICE"]:
+    for name in ["metadata.json", "NOTICE"]:
         copy(SOURCE / name, name)
     copy(ROOT / "LICENSE", "LICENSE")
     for path in sorted((SOURCE / "sounds").glob("*.wav")):
         copy(path, Path("sounds") / path.name)
 
-    # Compile only this checkout's schemas, not stale output from older builds.
+    # Validate only this checkout's schemas. GNOME 45+ compiles them at install time.
     with tempfile.TemporaryDirectory(prefix=".schemas-", dir=output) as directory:
         schemas = Path(directory)
         for path in sorted((SOURCE / "schemas").glob("*.gschema.xml")):
             shutil.copy2(path, schemas / path.name)
             copy(path, Path("schemas") / path.name)
-        subprocess.run(["glib-compile-schemas", "--strict", str(schemas)], check=True)
-        copy(schemas / "gschemas.compiled", Path("schemas/gschemas.compiled"))
+        subprocess.run(["glib-compile-schemas", "--strict", "--dry-run", str(schemas)], check=True)
 
     archive = output / f"{UUID}.shell-extension.zip"
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as z:

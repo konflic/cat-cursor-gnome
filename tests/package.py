@@ -28,8 +28,7 @@ class PackageTest(unittest.TestCase):
                 self.assertIsNone(z.testzip())
                 names = set(z.namelist())
                 expected = {p.name for p in (ROOT / "extension").glob("*.js")}
-                expected.update({"metadata.json", "shader.glsl", "NOTICE", "LICENSE",
-                                 "schemas/gschemas.compiled",
+                expected.update({"metadata.json", "NOTICE", "LICENSE",
                                  "schemas/org.gnome.shell.extensions.cat-cursor.gschema.xml"})
                 expected.update(f"sounds/{name}.wav" for name in ["tap", "tap2", "fall", "purr", "roll"])
                 self.assertEqual(names, expected)
@@ -40,7 +39,7 @@ class PackageTest(unittest.TestCase):
                 self.assertNotIn("version", metadata)
                 self.assertEqual(z.read("LICENSE"), (ROOT / "LICENSE").read_bytes())
                 self.assertIn(b"https://github.com/brocketdesign/cat-cursor", z.read("NOTICE"))
-                self.assertIn(b"renderCat", z.read("shader.glsl"))
+                self.assertIn(b"renderCat", z.read("shader.js"))
                 for name in names:
                     if name.endswith(".wav"):
                         self.assertTrue(z.read(name).startswith(b"RIFF"))

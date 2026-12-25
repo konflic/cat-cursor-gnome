@@ -15,7 +15,7 @@ The release is distributed under MIT, compatible with GNOME's GPL-compatible dis
 
 - GNOME Shell 46 ES-module extension, tested on Wayland.
 - Uses native `global.get_pointer()` sampling and a non-consuming Clutter event filter. No keyboard events, clipboard data or network data are read.
-- `Shell.GLSLEffect` renders readable GLSL on a non-reactive top-chrome actor. The shader is a source adaptation of upstream `windows/cat.hlsl` and is included directly; no transpilation or downloads occur at runtime.
+- `Shell.GLSLEffect` renders readable GLSL on a non-reactive top-chrome actor. The shader is a source adaptation of upstream `windows/cat.hlsl`, included as a static string module (`shader.js`); no synchronous file reads, transpilation or downloads occur at runtime.
 - The character is a companion to the normal pointer. The extension never changes cursor visibility or replaces the cursor.
 - A 16 ms timeout advances animation while active; it stops when paused. Animation pauses in the overview; no lock-screen session mode is requested.
 - `disable()` removes the timeout, event filter, signal connections, shortcut, panel menu and overlay, releases references, and cancels outstanding sound playback. An animation exception also pauses the animation and sound playback.
@@ -25,7 +25,7 @@ The release is distributed under MIT, compatible with GNOME's GPL-compatible dis
 
 ## Verification
 
-Commands are in `README.md` and `docs/PUBLISHING.md`. ESLint and formatting checks accompany the GJS logic suite, which covers reactions and 5,280 finite rig frames. Archive tests verify metadata, license/attribution, schema packaging and stale-file exclusion.
+Commands are in `README.md` and `docs/PUBLISHING.md`. ESLint, formatting and Shexli 0.2.1 checks accompany the GJS logic suite, which covers reactions and 5,280 finite rig frames. Archive tests verify metadata, license/attribution, schema packaging and stale-file exclusion. Only schema XML is shipped; the headless test installs the exact ZIP using GNOME's installer and verifies schema compilation before startup.
 
 The isolated GNOME 46 headless Wayland test exercises native pointer/button/drag tracking, repeated input pass-through to a real GTK window, Shell-menu scroll reactions, rendering, preferences, live settings, overview suspension, normal-pointer visibility and disable/re-enable. Listing screenshots are taken from this compositor.
 

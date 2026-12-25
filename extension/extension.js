@@ -26,8 +26,7 @@ export default class CatCursor extends Extension {
         this._signals = [];
         try {
             this._settings = this.getSettings();
-            const [, bytes] = this.dir.get_child('shader.glsl').load_contents(null);
-            this._renderer = new Renderer(new TextDecoder().decode(bytes));
+            this._renderer = new Renderer();
             this._follower = new Follower();
             Main.layoutManager.addTopChrome(this._renderer.actor, {
                 affectsInputRegion: false,
@@ -207,9 +206,10 @@ export default class CatCursor extends Extension {
             Main.wm.removeKeybinding('toggle-cat-cursor');
             this._keybinding = false;
         }
+        this._toggle?.destroy();
+        this._toggle = null;
         this._indicator?.destroy();
         this._indicator = null;
-        this._toggle = null;
         if (this._renderer) {
             Main.layoutManager.removeChrome(this._renderer.actor);
             this._renderer.destroy();

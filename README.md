@@ -80,7 +80,7 @@ python3 build.py
 python3 tests/shell-test.py
 ```
 
-The logic suite covers reactions and 5,280 rig frames across eleven characters and sixteen animation states. Packaging validates the GSettings schema and excludes stale files, tests and developer dependencies from the upload ZIP.
+The logic suite covers reactions and 5,280 rig frames across eleven characters and sixteen animation states. Packaging validates the GSettings schema and excludes compiled schemas, stale files, tests and developer dependencies from the upload ZIP. GNOME compiles the schema XML during installation.
 
 The integration test requires GNOME Shell 46, GTK 4, GNOME extension preferences, GJS, `dbus-run-session` and `timeout`. It launches a separate headless Wayland compositor with a virtual monitor, temporary HOME/XDG directories, isolated settings and a private D-Bus session. It exercises a real native GTK window, repeated input pass-through, preferences, overview suspension, normal-pointer visibility and disable/re-enable. Test results, logs and screenshots go under `~/tmp/sessions/cat-cursor-wayland-*/`. It does not modify the current desktop. Audible sound output and physical mixed-DPI layouts need manual checking.
 
@@ -92,7 +92,7 @@ npm run lint
 npm run format:check
 ```
 
-CI runs the lint, formatting, logic and archive checks and builds an installable ZIP. The headless integration check runs separately on a GNOME 46 host. See [publishing instructions](docs/PUBLISHING.md) for the GNOME Extensions submission materials.
+CI runs the lint, formatting, logic, archive and Shexli review checks and builds an installable ZIP. The headless integration check installs the exact ZIP in an isolated profile and runs separately on a GNOME 46 host. See [publishing instructions](docs/PUBLISHING.md) for the Shexli command and GNOME Extensions submission materials.
 
 ## Credits and license
 

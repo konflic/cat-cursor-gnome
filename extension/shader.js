@@ -1,3 +1,5 @@
+// Static shader source keeps synchronous file IO out of the Shell process.
+export default `
 uniform vec4 uniforms[16];
 uniform vec4 primitives[400];
 float edge(float a, float b, float x) {
@@ -198,3 +200,4 @@ vec4 renderCat(vec2 pos) {
     if (max(e.x, max(e.y, e.z)) < .06) return c;
     return (shade(pos.xy + vec2(-.125, -.375)) + shade(pos.xy + vec2(.375, -.125)) + shade(pos.xy + vec2(-.375, .125)) + shade(pos.xy + vec2(.125, .375))) * .25;
 }
+`;

@@ -8,7 +8,7 @@ Initial upstream revision: 6c4a85cf945ceb73bed632f1c0c596e6c654696a
 The animation, pointer-following behaviour, character parameters and
 rounded-bone rig are JavaScript ports of upstream windows/Pose.cs,
 windows/Follower.cs, windows/Style.cs, windows/Rig.cs and windows/Maths.cs.
-shader.glsl is a GLSL adaptation of upstream windows/cat.hlsl. The bundled
+shader.js contains readable GLSL adapted from upstream windows/cat.hlsl. The bundled
 tap.wav, tap2.wav, fall.wav, purr.wav and roll.wav effects come from upstream
 Sounds/. All of these original designs and implementations are credited to
 the original project and its contributors.

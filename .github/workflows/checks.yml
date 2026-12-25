@@ -23,8 +23,16 @@ jobs:
         run: python3 tests/package.py
       - name: Build extension
         run: python3 build.py
+      - name: GNOME Extensions review checks
+        run: |
+          python3 -m venv "$RUNNER_TEMP/shexli"
+          "$RUNNER_TEMP/shexli/bin/python" -m pip install shexli==0.2.1
+          "$RUNNER_TEMP/shexli/bin/shexli" --format json build/*.shell-extension.zip > build/shexli.json
+          python3 -c 'import json; report = json.load(open("build/shexli.json")); print(json.dumps(report, indent=2)); raise SystemExit(bool(report["findings"]))'
       - uses: actions/upload-artifact@v4
         with:
           name: cat-cursor-gnome-46
-          path: build/*.shell-extension.zip
+          path: |
+            build/*.shell-extension.zip
+            build/shexli.json
           if-no-files-found: error

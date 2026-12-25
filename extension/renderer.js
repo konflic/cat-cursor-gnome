@@ -2,12 +2,12 @@ import GObject from 'gi://GObject';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
 import {buildRig, canvas} from './rig.js';
+import shaderSource from './shader.js';
 
 const CatEffect = GObject.registerClass(
     {GTypeName: 'KonflicCatCursorEffect'},
     class CatCursorEffect extends Shell.GLSLEffect {
-        _init(source) {
-            this._source = source;
+        _init() {
             super._init();
             this._bones = this.get_uniform_location('primitives');
             this._uniforms = this.get_uniform_location('uniforms');
@@ -15,7 +15,7 @@ const CatEffect = GObject.registerClass(
         vfunc_build_pipeline() {
             this.add_glsl_snippet(
                 Shell.SnippetHook.FRAGMENT,
-                this._source,
+                shaderSource,
                 `
             vec2 at = cogl_tex_coord_in[0].st * vec2(uniforms[0].x * 240.0, uniforms[0].y);
             vec4 cat = renderCat(at);
@@ -34,7 +34,7 @@ const CatEffect = GObject.registerClass(
 );
 
 export class Renderer {
-    constructor(source) {
+    constructor() {
         this.actor = new St.Widget({
             name: 'cat-cursor-overlay',
             reactive: false,
@@ -42,7 +42,7 @@ export class Renderer {
             style: 'background-color: white;',
             visible: false,
         });
-        this.effect = new CatEffect(source);
+        this.effect = new CatEffect();
         this.actor.add_effect(this.effect);
     }
     draw(follower, style) {

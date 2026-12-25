@@ -16,11 +16,10 @@ base = Path.home() / "tmp/sessions"
 base.mkdir(parents=True, exist_ok=True)
 work = Path(tempfile.mkdtemp(prefix="cat-cursor-wayland-", dir=base))
 print(f"Test artifacts: {work}", flush=True)
-build.build(work / "package")
+archive = build.build(work / "package")
 data = work / "data"
 extensions = data / "gnome-shell/extensions"
 extensions.mkdir(parents=True)
-shutil.copytree(work / "package" / build.UUID, extensions / build.UUID)
 test_uuid = "cat-cursor-test@cat-cursor.local"
 shutil.copytree(ROOT / "tests/shell", extensions / test_uuid)
 modes = data / "gnome-shell/modes"
@@ -39,6 +38,11 @@ env = dict(os.environ, HOME=str(work / "home"), XDG_CONFIG_HOME=str(work / "conf
            CAT_CURSOR_TEST_DIR=str(work), GNOME_SHELL_SESSION_MODE="cat-cursor-test")
 for key in ["DISPLAY", "WAYLAND_DISPLAY", "DBUS_SESSION_BUS_ADDRESS", "SESSION_MANAGER"]:
     env.pop(key, None)
+# Exercise the exact upload ZIP and GNOME's install-time schema compilation.
+subprocess.run(["gnome-extensions", "install", str(archive)], env=env, check=True)
+installed = work / "user-data/gnome-shell/extensions" / build.UUID
+if not (installed / "schemas/gschemas.compiled").is_file():
+    raise RuntimeError("GNOME did not compile the installed settings schema")
 with (work / "shell.log").open("w") as log:
     result = subprocess.run(["timeout", "--kill-after=5", "45", "dbus-run-session", "--", "gnome-shell",
                              "--wayland", "--headless", "--no-x11", "--virtual-monitor=1280x720",
